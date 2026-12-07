@@ -1,0 +1,30 @@
+; ════════════════════════════════════════════════════════════════
+; CS2Opt 云端配置模板
+;
+; 复制为 cs2opt-cloud.ini，填成你自己的 Supabase 项目：
+;     copy cs2opt-cloud.ini.example cs2opt-cloud.ini
+;
+; cs2opt-cloud.ini 已在 .gitignore 里，不会被提交。
+; ════════════════════════════════════════════════════════════════
+
+; Supabase 项目地址（Project Settings → API → Project URL）
+SUPABASE_URL=https://YOUR-PROJECT-REF.supabase.co
+
+; 匿名密钥（Project Settings → API → Project API keys → anon public）
+; 这个 key 会随客户端一起分发，靠行级安全策略兜底，不会泄露数据。
+SUPABASE_ANON_KEY=YOUR-ANON-PUBLIC-KEY
+
+; ── 管理员 ─────────────────────────────────────────────────────
+; 管理员账号的 auth.users.id（Authentication → Users 里的 User UID）。
+; 客户端靠它决定要不要显示「⑤ 账号管理」「⑥ 邀请码」两张卡片。
+; 它必须和 db/schema.sql 里 is_admin() 填的 uid 一致。
+SUPABASE_ADMIN_UID=00000000-0000-0000-0000-000000000000
+
+; ── 下面两项只在你自己机器上做「服务端推送」时用 ──────────────────
+; 客户端分发包里绝对不能有这个 key。
+; 也可以把 service_role 单独写进同目录的 service.txt（程序会优先读它）。
+; SUPABASE_SERVICE_KEY=YOUR-SERVICE-ROLE-KEY
+
+; 命令行 --pack-* 自动登录用（可选）
+; SUPABASE_EMAIL=you@example.com
+; SUPABASE_PASSWORD=your-password

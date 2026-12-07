@@ -1,0 +1,59 @@
+# ════════════════════════════════════════════════════════════════
+# CS2Opt 源码仓库的忽略清单
+#
+# 这个项目在开发机上会生成一堆「本机专属」的东西：登录态、记住的密码、
+# 云端密钥、抓取缓存、备份、编译产物。它们一律不进仓库。
+#
+# 注意：git 的规则行不能带行尾注释（"foo/  # 说明" 会被当成字面路径），
+# 所以说明一律单独成行。
+# ════════════════════════════════════════════════════════════════
+
+# ── 云端凭据：绝对不能提交 ──
+# 放 PAT / service_role / 数据库密码 / 签名私钥
+.supabase/
+# 真实云端地址与 anon key（仓库里只放 cs2opt-cloud.ini.example）
+cs2opt-cloud.ini
+# service_role（服务端推送用）
+service.txt
+# 配置包签名私钥
+pack-private.xml
+*.pem
+*.key
+
+# ── 本机登录态与本地凭据 ──
+# DPAPI 加密的登录 token
+auth.dat
+# DPAPI 加密的「记住密码」
+cred.dat
+
+# ── 运行产物 / 抓取缓存 ──
+# prosettings 页面快照、选手清单
+cache/
+# 覆盖前的原文件备份
+backup/
+# WebView2 用户数据目录
+webview-data/
+log.txt
+webui.log
+ui-shot.png
+# 开发期界面截图（含账号信息）
+ui-*.png
+
+# ── 编译产物 ──
+*.exe
+*.pdb
+bin/
+obj/
+# 打包出的客户端压缩包
+dist/
+
+# ── 开发机上抓的 Steam 730 目录样本（含账号相关文件） ──
+packs/
+cfg/
+
+# ── IDE / 杂项 ──
+.vs/
+.idea/
+*.user
+*.suo
+Thumbs.db
